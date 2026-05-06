@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>עריכת מוצר</title>
+</head>
+<body>
+    <div class="form-section">
+        <h2>עריכה: <%= product.name %></h2>
+        <form action="/product/update/<%= product._id %>?_method=PUT" method="POST">
+            <input type="text" name="name" value="<%= product.name %>" required>
+            <input type="number" name="price" value="<%= product.price %>" required>
+            <textarea name="description"><%= product.description %></textarea>
+            <button type="submit">שמור שינויים</button>
+        </form>
+        <a href="/product/products">ביטול</a>
+    </div>
+</body>
+</html>

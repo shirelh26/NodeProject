@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>תשלום מאובטח | Music Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="form-section">
+        <h2 style="color: #ffc107 !important; text-align: center;">סיכום הזמנה ותשלום</h2>
+        
+        <div style="background: #1e1e1e; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: right; border: 1px solid #333;">
+            <p style="color: white;">מספר פריטים בסל: <strong><%= cartCount %></strong></p>
+            <p style="font-size: 1.3rem; color: white;">סה"כ לחיוב: <strong style="color: #ffc107;">₪<%= totalPrice %></strong></p>
+        </div>
+
+        <form action="/product/process-payment" method="POST">
+            <div class="form-group">
+                <label>שם בעל הכרטיס:</label>
+                <input type="text" name="cardHolder" required>
+            </div>
+            <div class="form-group">
+                <label>מספר כרטיס:</label>
+                <input type="text" name="cardNumber" placeholder="**** **** **** ****" required>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>תוקף:</label>
+                    <input type="text" name="expiry" placeholder="MM/YY" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>CVV:</label>
+                    <input type="text" name="cvv" placeholder="123" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary" style="background: #ffc107; color: #000; font-weight: bold;">בצע תשלום</button>
+        </form>
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="/product/cart" style="color: #666; text-decoration: none; font-size: 0.9rem;">חזרה לסל הקניות</a>
+        </div>
+    </div>
+</body>
+</html>

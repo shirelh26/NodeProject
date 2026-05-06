@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>הוספת מוצר</title>
+</head>
+<body>
+    <div class="container">
+        <h2>הוספת מוצר חדש</h2>
+        <form action="/product/add" method="POST">
+            <input type="text" name="name" placeholder="שם המוצר" required>
+            <input type="number" name="price" placeholder="מחיר" required>
+            <textarea name="description" placeholder="תיאור"></textarea>
+            <input type="text" name="image" placeholder="שם קובץ התמונה (למשל: piano.jpg)" required>
+            <button type="submit">שמור מוצר</button>
+        </form>
+        <a href="/product/products">חזרה לקטלוג</a>
+    </div>
+</body>
+</html>

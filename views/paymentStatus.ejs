@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>אישור תשלום - MusicStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { 
+            background-color: #121212; 
+            color: white; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: sans-serif;
+        }
+        .status-card { 
+            background: #1e1e1e; 
+            padding: 50px; 
+            border-radius: 20px; 
+            text-align: center; 
+            max-width: 450px; 
+            width: 90%; 
+            border: 2px solid #ffc107; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        .status-title { 
+            color: #4caf50; 
+            font-size: 2.2rem; 
+            margin-bottom: 15px; 
+        }
+        .message { 
+            font-size: 1.3rem; 
+            color: #ffffff; 
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        .btn-back { 
+            display: inline-block; 
+            background: #ffc107; 
+            color: #000; 
+            text-decoration: none; 
+            padding: 15px 30px; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+            transition: 0.3s; 
+        }
+        .btn-back:hover { 
+            background: #e0a800; 
+            transform: scale(1.05); 
+        }
+    </style>
+</head>
+<body>
+    <div class="status-card">
+        <div style="font-size: 60px; margin-bottom: 10px;">🎉</div>
+        <h1 class="status-title">הזמנתך התקבלה!</h1>
+        
+        <div class="message">
+            <p>התשלום עבר בהצלחה.</p>
+            <p>כלי הנגינה החדשים שלך בדרך אליך!</p>
+            <p style="color: #aaa; font-size: 1rem;">מספר אישור: #<%= Math.floor(Math.random() * 900000) + 100000 %></p>
+        </div>
+
+        <a href="/product/products" class="btn-back">חזרה לקטלוג</a>
+    </div>
+</body>
+</html>

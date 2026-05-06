@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Store - Premium</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav style="background: var(--card); border-bottom: 1px solid #333; padding: 15px; display: flex; justify-content: space-around; align-items: center;">
+        <div>
+            <a href="/product/products" style="color: var(--primary); text-decoration: none; font-weight: bold; margin-left: 20px;">🏠 דף הבית</a>
+            <a href="/product/cart" style="color: var(--text); text-decoration: none;">🛒 סל (<%= (session && session.cart) ? session.cart.length : 0 %>)</a>
+        </div>
+
+        <div>
+            <% if (user) { %>
+                <span style="color: var(--text);">שלום, <span style="color: var(--primary);"><%= user.username %></span></span>
+                <a href="/user/logout" style="color: #ff4444; text-decoration: none; margin-right: 15px; border: 1px solid #ff4444; padding: 3px 10px; border-radius: 5px;">התנתק</a>
+            <% } else { %>
+                <a href="/user/login" style="color: var(--primary); text-decoration: none; margin-left: 15px;">התחברות</a>
+                <a href="/user/register" style="color: var(--text); text-decoration: none; background: #333; padding: 5px 10px; border-radius: 5px;">הרשמה</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <h1 style="text-align: center; color: var(--primary); margin: 40px 0;">קולקציית כלי הנגינה</h1>
+
+        <% if (user && user.role === 'admin') { %>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <a href="/product/add" class="btn-primary" style="display: inline-block; width: auto; padding: 10px 30px; text-decoration: none;">➕ הוספת מוצר</a>
+            </div>
+        <% } %>
+
+        <div class="product-grid">
+            <% if (products && products.length > 0) { %>
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <img src="/<%= product.image %>" alt="<%= product.name %>" onerror="this.src='/images/piano.png'">        
+                        <h3 style="color: var(--primary);"><%= product.name %></h3>
+                        <p style="color: #ccc; font-size: 0.9rem;"><%= product.description %></p>
+                        <div style="font-size: 1.4rem; font-weight: bold; margin: 15px 0;"><%= product.price %> ₪</div>
+
+                        <form action="/product/purchase/<%= product._id %>" method="POST">
+                            <button type="submit" class="btn-primary">הוסף לסל</button>
+                        </form>
+
+                        <% if (user && user.role === 'admin') { %>
+                            <div style="margin-top: 15px; display: flex; justify-content: center; gap: 10px;">
+                                <a href="/product/edit/<%= product._id %>" class="edit-link">עריכה</a>
+                                <form action="/product/delete/<%= product._id %>?_method=DELETE" method="POST">
+                                    <button type="submit" class="delete-btn">מחיקה</button>
+                                </form>
+                            </div>
+                        <% } %>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

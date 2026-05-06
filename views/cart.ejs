@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>סל קניות | Music Store</title>
+</head>
+<body style="background-color: #121212; color: white;">
+    <nav style="background: #1e1e1e; padding: 20px; border-bottom: 2px solid #ffc107; text-align: center;">
+        <a href="/product/products" style="color: #ffc107; text-decoration: none; font-weight: bold;">🏠 חזרה לחנות</a>
+    </nav>
+
+    <div class="main-container" style="max-width: 900px; margin: 50px auto; padding: 20px;">
+        <h1 style="color: #ffc107; text-align: center;">סל הקניות שלך</h1>
+
+        <% if (cart && cart.length > 0) { %>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; background: #1e1e1e;">
+                <thead>
+                    <tr style="background: #333; color: #ffc107; text-align: right;">
+                        <th style="padding: 15px;">מוצר</th>
+                        <th style="padding: 15px;">מחיר</th>
+                        <th style="padding: 15px;">כמות</th>
+                        <th style="padding: 15px;">סה"כ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% cart.forEach(item => { %>
+                        <tr style="border-bottom: 1px solid #333;">
+                            <td style="padding: 15px; display: flex; align-items: center; gap: 15px;">
+                                <img src="/<%= item.image %>" 
+                                     alt="<%= item.name %>" 
+                                     style="width: 50px; height: 50px; object-fit: contain;"
+                                     onerror="this.src='/images/piano.png'">
+                                <%= item.name %>
+                            </td>
+                            <td style="padding: 15px;"><%= item.price %> ₪</td>
+                            <td style="padding: 15px;"><%= item.quantity %></td>
+                            <td style="padding: 15px; color: #ffc107;"><%= item.itemTotal %> ₪</td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 30px; text-align: left; background: #1e1e1e; padding: 30px; border: 1px solid #ffc107; border-radius: 15px;">
+                <h2 style="color: white;">סה"כ לתשלום: <span style="color: #ffc107;"><%= totalPrice %> ₪</span></h2>
+                <br>
+                <a href="/product/checkout" style="display: block; text-align: center; text-decoration: none; padding: 15px; background: #ffc107; color: black; font-weight: bold; border-radius: 8px;">המשך לתשלום מאובטח ←</a>
+            </div>
+        <% } else { %>
+            <div style="text-align: center; margin-top: 50px;">
+                <p>הסל שלך ריק...</p>
+                <a href="/product/products" style="color: #ffc107;">חזרה לקטלוג</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
